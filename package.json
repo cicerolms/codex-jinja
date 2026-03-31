@@ -1,0 +1,25 @@
+{
+  "name": "@cicerolms/codex-jinja",
+  "version": "0.1.0",
+  "description": "A small Jinja-like SSR renderer and i18n helper package.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./renderer": "./src/renderer.js",
+    "./i18n": "./src/i18n.js"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "jinja",
+    "ssr",
+    "template",
+    "i18n"
+  ],
+  "license": "MIT"
+}
