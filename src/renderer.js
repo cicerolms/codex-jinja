@@ -728,13 +728,15 @@ function renderSection(nodes, context, templates, depth) {
     }
     if (node.type === "if") {
       let rendered = "";
+      let matched = false;
       for (const branch of node.branches) {
         if (evaluateTemplateExpression(branch.condition, context)) {
+          matched = true;
           rendered = renderSection(branch.nodes, context, templates, depth + 1);
           break;
         }
       }
-      if (!rendered && node.elseNodes) {
+      if (!matched && node.elseNodes) {
         rendered = renderSection(node.elseNodes, context, templates, depth + 1);
       }
       output += rendered;

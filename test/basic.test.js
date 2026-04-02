@@ -32,3 +32,13 @@ test("createTranslator resolves dotted labels with fallback", () => {
   assert.equal(t("home.cta"), "Contact");
   assert.equal(t("home.missing", "Fallback"), "Fallback");
 });
+
+test("if branch does not fall through to else when selected branch renders empty", () => {
+  const templates = {
+    "empty-true.j2": `{% if flag %}{% else %}<p>ELSE</p>{% endif %}`,
+    "empty-false.j2": `{% if flag %}<p>TRUE</p>{% else %}{% endif %}`
+  };
+
+  assert.equal(renderTemplate("empty-true.j2", { flag: true }, templates), "");
+  assert.equal(renderTemplate("empty-false.j2", { flag: false }, templates), "");
+});
